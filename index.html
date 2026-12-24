@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eclipse 7 - Launcher de Jogos</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: url('background.png') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .btn-donation {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-donation:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(245, 87, 108, 0.4);
+        }
+        
+        .nav-container {
+            background: rgba(10, 10, 20, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid;
+            border-image: linear-gradient(90deg, #00f5ff, #ff00ff, #00f5ff) 1;
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.3), inset 0 0 20px rgba(255, 0, 255, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            text-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            text-shadow: 0 0 20px rgba(0, 245, 255, 0.8), 0 0 40px rgba(255, 0, 255, 0.6);
+            color: #00f5ff;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00f5ff, #ff00ff);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            padding-top: 120px;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .glow {
+            box-shadow: 0 0 60px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Barra de Navegação - Imagem PNG editável -->
+    <nav class="nav-container fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo/Imagem de navegação - Substitua por sua imagem PNG -->
+                <div class="flex items-center space-x-3">
+                    <img src="nav-logo.png" alt="Eclipse 7 Logo" class="h-10 w-auto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hidden text-2xl font-bold gradient-text">Eclipse 7</div>
+                </div>
+                
+                <!-- Links de navegação - Imagem PNG opcional -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="nav-link text-gray-300">Início</a>
+                </div>
+                
+                <!-- Menu mobile -->
+                <button class="md:hidden text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section min-h-screen flex items-center justify-center">
+        <div class="container mx-auto px-6 text-center">
+            <!-- Título Principal -->
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Organize seus jogos<br>
+                <span class="gradient-text">em um só lugar</span>
+            </h1>
+            
+            <!-- Subtítulo -->
+            <p class="text-xl md:text-2xl text-gray-400 mb-4">
+                Baixe gratuitamente o launcher de jogos!
+            </p>
+            
+            <!-- Disponível para Desktop -->
+            <div class="flex items-center justify-center space-x-2 mb-8">
+                <i class="fas fa-desktop text-purple-400"></i>
+                <span class="text-gray-300">Disponível para Desktop</span>
+            </div>
+            
+            <!-- Imagem Library -->
+            <div class="flex justify-center mb-8">
+                <img src="library.png" alt="Library" class="max-w-full h-auto rounded-xl shadow-2xl" style="max-height: 300px; box-shadow: 0 0 30px rgba(102, 126, 234, 0.4);">
+            </div>
+            
+            <!-- Botões -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+                <!-- Botão Download -->
+                <a href="https://github.com/dekamiles23/eclipse-7/releases/download/games/Eclipse-7-Setup.exe" 
+                   class="btn-primary px-8 py-4 rounded-xl font-semibold text-lg flex items-center space-x-3 w-full sm:w-auto justify-center">
+                    <i class="fas fa-download"></i>
+                    <span>Download</span>
+                </a>
+                
+                <!-- Botão GitHub -->
+                <a href="https://github.com/dekamiles23/eclipse-7" 
+                   class="btn-secondary px-8 py-4 rounded-xl font-semibold text-lg flex items-center space-x-3 w-full sm:w-auto justify-center">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                </a>
+            </div>
+            
+            <!-- Botão Doação -->
+            <div class="flex justify-center">
+                <a href="https://livepix.gg/milesdeka12" 
+                   class="btn-donation px-8 py-4 rounded-xl font-semibold text-lg flex items-center space-x-3">
+                    <i class="fas fa-heart"></i>
+                    <span>Apoie o projeto</span>
+                </a>
+            </div>
+            
+            <!-- Espaço para imagens de jogos (será adicionado depois) -->
+            <div id="games-section" class="mt-20">
+                <!-- As imagens serão adicionadas aqui posteriormente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-800">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <p>&copy; 2024 Eclipse 7. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Script para carregar imagens de navegação PNG
+        // As imagens devem estar na raiz do projeto
+        const navImages = {
+            logo: 'nav-logo.png',
+            background: 'nav-bg.png'
+        };
+        
+        // Você pode personalizar as imagens de navegação editando os arquivos PNG na raiz
+        console.log('Imagens de navegação devem estar na raiz do projeto como arquivos PNG');
+    </script>
+</body>
+</html>
